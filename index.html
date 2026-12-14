@@ -1011,7 +1011,8 @@ img{height:auto}
   .show-body:has(>figure)>.show-cta{grid-area:cta}
   .show-body:has(>figure)>.event-checkout{grid-area:checkout}
 }
-.event-checkout{margin-top:8px;padding-top:6px}
+.event-checkout{margin-top:8px;padding-top:6px;animation:expandIn .25s ease}
+.event-checkout[hidden]{display:none}
 .event-checkout h3{font-size:24px;margin-top:18px}
 .event-checkout .order-total{margin-top:6px}
 
@@ -1046,6 +1047,23 @@ img{height:auto}
 .voucher-body .v-code{margin-top:3px;font-size:17px}
 .voucher-body .v-code-note{margin-top:3px;font-size:13px}
 .v-foot .v-code-cell{text-align:right}
+
+/* ---------- Renginiai: buy button sized to its label ----------
+   The button must not stretch across the card or swallow the
+   "Šiam renginiui bilietai…" note: it is only as wide as its text,
+   and the note sits clearly outside it, on its own line below. */
+.show-actions .btn{flex:0 1 auto;width:auto;max-width:100%;
+  white-space:normal;text-align:center}
+@media(max-width:760px){
+  .show-actions{gap:10px 12px}
+  .show-actions .btn{flex:0 1 auto;padding:12px 18px}
+  .show-actions:has(.btn) .show-chev{margin-left:auto}
+  .show-ticket-note{order:3;flex-basis:100%;text-align:left}
+}
+@media(min-width:761px) and (max-width:900px){
+  .show-actions{align-items:flex-start}
+  .show-ticket-note{text-align:left}
+}
 </style>
 </head>
 <body>
@@ -1188,7 +1206,7 @@ img{height:auto}
           <li data-en="<strong>Tour leaders and guides go free</strong> with their group"><strong>Ekskursijų vedliai ir gidai</strong> su savo grupe eina <strong>nemokamai</strong></li>
           <li>
             <details class="a11y-info">
-              <summary data-en="Partly adapted for visitors with physical disabilities">Iš dalies pritaikyta žmonėms su fizine negalia</summary>
+              <summary data-en="Partial adaptation for people with disabilities">Dalinis pritaikymas žmonėms su negalia</summary>
               <span class="a11y-body" data-en="The museum is <strong>partly</strong> adapted: the building has a <strong>lift</strong> for moving between the exhibition levels. Greater adaptation is in the plans, and we will announce it when it is in place. If you have questions about access or the route before your visit, write to us — we will help you plan it.">Muziejus pritaikytas <strong>iš dalies</strong>: pastate yra <strong>liftas</strong>, kuriuo galima judėti tarp ekspozicijos lygių. Didesnis pritaikymas yra planuose — apie tai pranešime, kai jis bus įgyvendintas. Jei prieš vizitą kyla klausimų dėl patekimo ar maršruto, parašykite mums — padėsime suplanuoti apsilankymą.</span>
             </details>
           </li>
@@ -1325,7 +1343,7 @@ img{height:auto}
       <p data-en="Arvydas Urbis leads the tour alongside him — forest engineer, Klaipėda University lecturer since 1994 and “Augustus” fund director: he tells the building and gas-lighting side of the story, while Augustinas takes the cars.">Kartu ekskursiją veda Arvydas Urbis — miškų inžinierius, nuo 1994 m. Klaipėdos universiteto dėstytojas ir fondo „Augustus“ direktorius: jis pasakoja pastato ir dujinio apšvietimo istoriją, o Augustinas — automobilių.</p>
       <p data-en="The museum keeps improving: greater adaptation for visitors with physical disabilities is in the plans, and we will announce it when it is in place.">Muziejus nuolat tobulinamas — didesnis pritaikymas žmonėms su fizine negalia yra planuose, ir apie tai pranešime, kai jis bus įgyvendintas.</p>
       <details class="a11y-info">
-        <summary data-en="What adaptation is there now?">Koks pritaikymas yra dabar?</summary>
+        <summary data-en="Partial adaptation for people with disabilities">Dalinis pritaikymas žmonėms su negalia</summary>
         <span class="a11y-body" data-en="The museum is <strong>partly</strong> adapted: the building has a <strong>lift</strong> for moving between the exhibition levels. Greater adaptation is in the plans, and we will announce it when it is in place. If you have questions about access or the route before your visit, write to us — we will help you plan it.">Muziejus pritaikytas <strong>iš dalies</strong>: pastate yra <strong>liftas</strong>, kuriuo galima judėti tarp ekspozicijos lygių. Didesnis pritaikymas yra planuose — apie tai pranešime, kai jis bus įgyvendintas. Jei prieš vizitą kyla klausimų dėl patekimo ar maršruto, parašykite mums — padėsime suplanuoti apsilankymą.</span>
       </details>
       <a class="btn btn-beige" href="#/bilietai" data-en="Join a weekend tour">Prisijungti prie savaitgalio ekskursijos</a>
@@ -1461,14 +1479,14 @@ img{height:auto}
         <p data-en="Yes — groups of up to 20 people, at a chosen or separately agreed time. Advance registration online is required.">Taip — grupės iki 20 asmenų, pasirinktu ar atskirai sutartu laiku. Būtina išankstinė registracija internetu.</p>
       </details>
       <details>
-        <summary data-en="Is the museum adapted for visitors with disabilities?">Ar muziejus pritaikytas žmonėms su negalia?</summary>
+        <summary data-en="Partial adaptation for people with disabilities">Dalinis pritaikymas žmonėms su negalia</summary>
         <p data-en="Partly. The building has a <strong>lift</strong> for moving between the exhibition levels. Greater adaptation is in the plans, and we will announce it when it is in place. If you have questions about access or the route before your visit, write to <a href=&quot;mailto:info@memelautomuseum.lt&quot;>info@memelautomuseum.lt</a> or call <a href=&quot;tel:+37069844915&quot;>+370 698 44915</a> — we will help you plan your visit.">Iš dalies. Pastate yra <strong>liftas</strong>, kuriuo galima judėti tarp ekspozicijos lygių. Didesnis pritaikymas yra planuose — apie tai pranešime, kai jis bus įgyvendintas. Jei prieš vizitą kyla klausimų dėl patekimo ar maršruto, parašykite <a href="mailto:info@memelautomuseum.lt">info@memelautomuseum.lt</a> arba paskambinkite <a href="tel:+37069844915">+370 698 44915</a> — padėsime suplanuoti apsilankymą.</p>
       </details>
       <details>
         <summary data-en="Where is the museum?">Kur yra muziejus?</summary>
         <p data-en="Liepų g. 47, Klaipėda — in the former gasworks gasholder.">Liepų g. 47, Klaipėda — buvusio dujų fabriko gasholderyje.</p>
         <details class="a11y-info">
-          <summary data-en="The museum is partly adapted for visitors with physical disabilities">Muziejus iš dalies pritaikytas žmonėms su fizine negalia</summary>
+          <summary data-en="Partial adaptation for people with disabilities">Dalinis pritaikymas žmonėms su negalia</summary>
           <span class="a11y-body" data-en="The museum is <strong>partly</strong> adapted: the building has a <strong>lift</strong> for moving between the exhibition levels. Greater adaptation is in the plans, and we will announce it when it is in place. If you have questions about access or the route before your visit, write to us — we will help you plan it.">Muziejus pritaikytas <strong>iš dalies</strong>: pastate yra <strong>liftas</strong>, kuriuo galima judėti tarp ekspozicijos lygių. Didesnis pritaikymas yra planuose — apie tai pranešime, kai jis bus įgyvendintas. Jei prieš vizitą kyla klausimų dėl patekimo ar maršruto, parašykite mums — padėsime suplanuoti apsilankymą.</span>
         </details>
       </details>
@@ -1566,7 +1584,7 @@ img{height:auto}
           <li data-en="Does <strong>not</strong> admit you to the Saturday–Sunday tour">Į šeštadienio–sekmadienio ekskursiją <strong>neįleidžia</strong></li>
           <li>
             <details class="a11y-info">
-              <summary data-en="Adaptation for visitors with disabilities">Pritaikymas žmonėms su negalia</summary>
+              <summary data-en="Partial adaptation for people with disabilities">Dalinis pritaikymas žmonėms su negalia</summary>
               <span class="a11y-body" data-en="The museum is <strong>partly</strong> adapted: the building has a <strong>lift</strong> for moving between the exhibition levels. Greater adaptation is in the plans, and we will announce it when it is in place. If you have questions about access or the route before your visit, write to us — we will help you plan it.">Muziejus pritaikytas <strong>iš dalies</strong>: pastate yra <strong>liftas</strong>, kuriuo galima judėti tarp ekspozicijos lygių. Didesnis pritaikymas yra planuose — apie tai pranešime, kai jis bus įgyvendintas. Jei prieš vizitą kyla klausimų dėl patekimo ar maršruto, parašykite mums — padėsime suplanuoti apsilankymą.</span>
             </details>
           </li>
@@ -1606,7 +1624,7 @@ img{height:auto}
           <li data-en="Audioguide included as well, for wandering after the tour">Audiogidas taip pat įskaičiuotas — pasivaikščioti po ekskursijos</li>
           <li>
             <details class="a11y-info">
-              <summary data-en="Adaptation for visitors with disabilities">Pritaikymas žmonėms su negalia</summary>
+              <summary data-en="Partial adaptation for people with disabilities">Dalinis pritaikymas žmonėms su negalia</summary>
               <span class="a11y-body" data-en="The museum is <strong>partly</strong> adapted: the building has a <strong>lift</strong> for moving between the exhibition levels. Greater adaptation is in the plans, and we will announce it when it is in place. If you have questions about access or the route before your visit, write to us — we will help you plan it.">Muziejus pritaikytas <strong>iš dalies</strong>: pastate yra <strong>liftas</strong>, kuriuo galima judėti tarp ekspozicijos lygių. Didesnis pritaikymas yra planuose — apie tai pranešime, kai jis bus įgyvendintas. Jei prieš vizitą kyla klausimų dėl patekimo ar maršruto, parašykite mums — padėsime suplanuoti apsilankymą.</span>
             </details>
           </li>
@@ -1642,7 +1660,7 @@ img{height:auto}
 
     <p class="form-note" style="margin-top:18px" data-en="Group and school tickets are per person, for groups of 15–20 — you will find them inside each card. For school groups, accompanying teachers and parents (up to 5 people) go free; for group visits, tour leaders and guides go free.">Grupių ir moksleivių bilietai — vienam asmeniui, grupėms nuo 15 iki 20 žmonių; juos rasite kiekvienos kortelės viduje. Mokyklų grupėms lydintys mokytojai ir tėvai (iki 5 asmenų) eina nemokamai, grupiniams apsilankymams — ekskursijų vedliai ir gidai nemokamai.</p>
     <details class="a11y-info">
-      <summary data-en="The museum is partly adapted for visitors with physical disabilities">Muziejus iš dalies pritaikytas žmonėms su fizine negalia</summary>
+      <summary data-en="Partial adaptation for people with disabilities">Dalinis pritaikymas žmonėms su negalia</summary>
       <span class="a11y-body" data-en="The museum is <strong>partly</strong> adapted: the building has a <strong>lift</strong> for moving between the exhibition levels. Greater adaptation is in the plans, and we will announce it when it is in place. If you have questions about access or the route before your visit, write to us — we will help you plan it.">Muziejus pritaikytas <strong>iš dalies</strong>: pastate yra <strong>liftas</strong>, kuriuo galima judėti tarp ekspozicijos lygių. Didesnis pritaikymas yra planuose — apie tai pranešime, kai jis bus įgyvendintas. Jei prieš vizitą kyla klausimų dėl patekimo ar maršruto, parašykite mums — padėsime suplanuoti apsilankymą.</span>
     </details>
     <div class="more-row">
@@ -1836,7 +1854,7 @@ img{height:auto}
             <span class="show-teaser" data-en="An acoustic evening among thirteen historic automobiles in the round 1861 gasholder — songs up close, with the cars lit around the audience.">Akustinis vakaras tarp trylikos istorinių automobilių apvaliajame 1861 m. gasholderyje — dainos iš arti, aplink klausytojus apšviesti automobiliai.</span>
           </button>
           <div class="show-actions">
-            <button class="btn btn-pink" type="button" data-event-buy="show-1" data-en="Buy a ticket — 20 €">Pirkti bilietą — 20 €</button>
+            <button class="btn btn-pink" type="button" data-event-buy="show-1" aria-expanded="false" aria-controls="checkout-show-1" data-en="Buy a ticket — 20 €">Pirkti bilietą — 20 €</button>
             <span class="show-ticket-note" data-en="This event: tickets through the museum">Šiam renginiui bilietai per muziejų</span>
             <button class="show-chev" type="button" data-show-toggle="show-body-1" aria-expanded="true" aria-controls="show-body-1" aria-label="Plačiau / More"><span aria-hidden="true">▾</span></button>
           </div>
@@ -1866,9 +1884,9 @@ img{height:auto}
           </div>
           <div class="show-cta">
             <div class="show-price">20 €<small data-en="per person · this event is sold through the museum">vienam asmeniui · šį renginį parduoda muziejus</small></div>
-            <button class="btn btn-pink" type="button" data-event-buy="show-1" data-en="Buy a ticket — 20 €">Pirkti bilietą — 20 €</button>
+            <button class="btn btn-pink" type="button" data-event-buy="show-1" aria-expanded="false" aria-controls="checkout-show-1" data-en="Buy a ticket — 20 €">Pirkti bilietą — 20 €</button>
           </div>
-          <div class="event-checkout" id="checkout-show-1">
+          <div class="event-checkout" id="checkout-show-1" hidden>
             <h3 data-en="Buy tickets">Pirkti bilietus</h3>
             <div class="ticket-row">
               <div class="ticket-info"><h4><span data-en="Ticket">Bilietas</span> <span class="ticket-price">20 €</span></h4>
@@ -2005,7 +2023,7 @@ img{height:auto}
             <span class="show-teaser" data-en="A performance among the automobiles — this time tickets are sold through the museum itself.">Spektaklis tarp automobilių — šį kartą bilietus parduoda pats muziejus.</span>
           </button>
           <div class="show-actions">
-            <button class="btn btn-pink" type="button" data-event-buy="show-4" data-en="Buy a ticket — 18 €">Pirkti bilietą — 18 €</a>
+            <button class="btn btn-pink" type="button" data-event-buy="show-4" aria-expanded="false" aria-controls="checkout-show-4" data-en="Buy a ticket — 18 €">Pirkti bilietą — 18 €</button>
             <span class="show-ticket-note" data-en="This event: tickets through the museum">Šiam renginiui bilietai per muziejų</span>
             <button class="show-chev" type="button" data-show-toggle="show-body-4" aria-expanded="false" aria-controls="show-body-4" aria-label="Plačiau / More"><span aria-hidden="true">▾</span></button>
           </div>
@@ -2032,9 +2050,9 @@ img{height:auto}
           </div>
           <div class="show-cta">
             <div class="show-price">18 €<small data-en="per person · this event is sold through the museum">vienam asmeniui · šį renginį parduoda muziejus</small></div>
-            <button class="btn btn-pink" type="button" data-event-buy="show-4" data-en="Buy a ticket — 18 €">Pirkti bilietą — 18 €</a>
+            <button class="btn btn-pink" type="button" data-event-buy="show-4" aria-expanded="false" aria-controls="checkout-show-4" data-en="Buy a ticket — 18 €">Pirkti bilietą — 18 €</button>
           </div>
-          <div class="event-checkout" id="checkout-show-4">
+          <div class="event-checkout" id="checkout-show-4" hidden>
             <h3 data-en="Buy tickets">Pirkti bilietus</h3>
             <div class="ticket-row">
               <div class="ticket-info"><h4><span data-en="Ticket">Bilietas</span> <span class="ticket-price">18 €</span></h4>
@@ -2255,7 +2273,7 @@ img{height:auto}
       <div class="tl"><b>2024</b><p data-en="February: the city's “year's work” award. 25 May: the museum opens with a parade and thirteen cars built by 1925.">Vasaris: miesto apdovanojimas už metų darbą. Gegužės 25 d.: muziejus atidaromas paradu, su trylika automobilių, sukonstruotų iki 1925 m.</p></div>
       <div class="tl"><b data-en="Next">Toliau</b><p data-en="The second gasholder becomes a concert and music space for the old post-office carillon; greater adaptation of the museum for visitors with physical disabilities is in the plans — we will announce it when it is in place.">Antroji saugykla tampa koncertų ir muzikos erdve senajam pašto kariljonui; didesnis muziejaus pritaikymas žmonėms su fizine negalia yra planuose — apie tai pranešime, kai jis bus įgyvendintas.</p>
         <details class="a11y-info">
-          <summary data-en="What adaptation is there now?">Koks pritaikymas yra dabar?</summary>
+          <summary data-en="Partial adaptation for people with disabilities">Dalinis pritaikymas žmonėms su negalia</summary>
           <span class="a11y-body" data-en="The museum is <strong>partly</strong> adapted: the building has a <strong>lift</strong> for moving between the exhibition levels. Greater adaptation is in the plans, and we will announce it when it is in place. If you have questions about access or the route before your visit, write to us — we will help you plan it.">Muziejus pritaikytas <strong>iš dalies</strong>: pastate yra <strong>liftas</strong>, kuriuo galima judėti tarp ekspozicijos lygių. Didesnis pritaikymas yra planuose — apie tai pranešime, kai jis bus įgyvendintas. Jei prieš vizitą kyla klausimų dėl patekimo ar maršruto, parašykite mums — padėsime suplanuoti apsilankymą.</span>
         </details>
       </div>
@@ -2438,9 +2456,9 @@ img{height:auto}
       <p class="lead" data-en="A visit to Memel Automuseum is a history and engineering lesson in one place: thirteen historic automobiles built by 1925, the story of how gas was made from coal and lit Klaipėda, and a building rescued over ten years. Children are drawn into the tour — asking, guessing and trying — rather than talked at.">Apsilankymas „Memel Automuseum“ — istorijos ir inžinerijos pamoka vienoje vietoje: trylika istorinių automobilių, sukonstruotų iki 1925 metų, pasakojimas, kaip iš anglies gamintos dujos apšvietė Klaipėdą, ir dešimtmetį gelbėtas pastatas. Vaikai į ekskursiją įtraukiami — klausia, spėja ir bando patys, — o ne tik klausosi.</p>
     </div>
     <figure class="school-photos">
-      <img src="assets/4a1d387520a2.jpg" alt="Mokiniai klausosi ekskursijos prie senovinio automobilio gasholderio galerijose" data-en-alt="Pupils listening to the tour beside a vintage car in the gasholder galleries" loading="lazy">
-      <img src="assets/022363b33e63.jpg" alt="Vaikai klausosi gido pasakojimo apie medinį automobilio ratą" data-en-alt="Children listening to the guide explaining a wooden car wheel" loading="lazy">
-      <img src="assets/3fa79185a59b.jpg" alt="Mokiniai galerijoje tarp istorinių automobilių, vienas kelia ranką klausimui" data-en-alt="Pupils in the gallery among historic automobiles, one raising a hand to ask a question" loading="lazy">
+      <img src="assets/8d88919428a3.jpg" alt="Lankytojai muziejaus gasholderio galerijose" data-en-alt="Visitors in the museum gasholder galleries" loading="lazy">
+      <img src="assets/cf5be2d62e62.jpg" alt="Lankytojai prie senovinio automobilio ekspozicijoje" data-en-alt="Visitors beside a vintage car in the exhibition" loading="lazy">
+      <img src="assets/930b8ae6e54b.jpg" alt="Senovinio automobilio priekis ir detalės iš arti" data-en-alt="The front and details of a vintage car up close" loading="lazy">
       <figcaption data-en="The gasholder galleries — the lesson happens among the automobiles.">Gasholderio galerijos — pamoka vyksta tarp automobilių.</figcaption>
     </figure>
     <h2 style="margin-top:46px" data-en="What a school visit looks like">Kaip atrodo mokinių vizitas</h2>
@@ -2475,7 +2493,7 @@ img{height:auto}
         </div>
         <p class="form-note" data-en="Tell us about your group's needs when booking and we will plan the route together.">Registruodamiesi parašykite apie grupės poreikius ir maršrutą suplanuosime kartu.</p>
         <details class="a11y-info">
-          <summary data-en="The museum is partly adapted for visitors with physical disabilities">Muziejus iš dalies pritaikytas žmonėms su fizine negalia</summary>
+          <summary data-en="Partial adaptation for people with disabilities">Dalinis pritaikymas žmonėms su negalia</summary>
           <span class="a11y-body" data-en="The museum is <strong>partly</strong> adapted: the building has a <strong>lift</strong> for moving between the exhibition levels. Greater adaptation is in the plans, and we will announce it when it is in place. If you have questions about access or the route before your visit, write to us — we will help you plan it.">Muziejus pritaikytas <strong>iš dalies</strong>: pastate yra <strong>liftas</strong>, kuriuo galima judėti tarp ekspozicijos lygių. Didesnis pritaikymas yra planuose — apie tai pranešime, kai jis bus įgyvendintas. Jei prieš vizitą kyla klausimų dėl patekimo ar maršruto, parašykite mums — padėsime suplanuoti apsilankymą.</span>
         </details>
       </div>
@@ -3636,8 +3654,10 @@ img{height:auto}
       ok.scrollIntoView({ behavior:'smooth', block:'nearest' });
     }, 1400);
   }
-  /* Museum-sold events: quantity steppers + buy buttons that open the
-     card (if closed) and take the visitor straight to its checkout. */
+  /* Museum-sold events: quantity steppers + buy buttons. The checkout
+     fields stay hidden while browsing the event — they only appear
+     after pressing "Pirkti bilietą", which also opens the card (if
+     closed) and takes the visitor straight to the checkout. */
   function syncEventQty(key){
     var out = document.getElementById('eventQty-' + key);
     var tot = document.getElementById('eventTotal-' + key);
@@ -3672,7 +3692,13 @@ img{height:auto}
         });
       }
       var checkout = document.getElementById('checkout-' + key);
-      if (checkout) checkout.scrollIntoView({ behavior:'smooth', block:'start' });
+      if (checkout) {
+        checkout.hidden = false;
+        document.querySelectorAll('[data-event-buy="' + key + '"]').forEach(function(b){
+          b.setAttribute('aria-expanded', 'true');
+        });
+        checkout.scrollIntoView({ behavior:'smooth', block:'start' });
+      }
     });
   });
   var weekendSelect = document.getElementById('weekendSelect');
@@ -4112,6 +4138,14 @@ img{height:auto}
       var open = body.hidden;
       body.hidden = !open;
       if (card) card.classList.toggle('open', open);
+      /* Folding the card also folds its checkout away, so reopening
+         the description never shows the input fields unasked. */
+      if (!open) {
+        body.querySelectorAll('.event-checkout').forEach(function(c){ c.hidden = true; });
+        if (card) card.querySelectorAll('[data-event-buy]').forEach(function(b){
+          b.setAttribute('aria-expanded', 'false');
+        });
+      }
       document.querySelectorAll('[data-show-toggle="' + body.id + '"]').forEach(function(b){
         b.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
